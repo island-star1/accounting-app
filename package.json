@@ -1,0 +1,42 @@
+{
+  "name": "accounting-app",
+  "version": "1.0.0",
+  "description": "Professional accounting and expense tracking desktop application",
+  "main": "public/electron.js",
+  "homepage": "./",
+  "author": "island-star1",
+  "license": "MIT",
+  "scripts": {
+    "react-start": "react-scripts start",
+    "react-build": "react-scripts build",
+    "electron-start": "concurrently \"npm run react-start\" \"wait-on http://localhost:3000 && electron .\"",
+    "start": "npm run electron-start",
+    "build": "npm run react-build && electron-builder",
+    "dev": "npm run electron-start"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sqlite3": "^5.1.6",
+    "recharts": "^2.10.0",
+    "antd": "^5.11.0",
+    "@ant-design/icons": "^5.2.0",
+    "dayjs": "^1.11.10"
+  },
+  "devDependencies": {
+    "react-scripts": "5.0.1",
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4",
+    "concurrently": "^8.2.0",
+    "wait-on": "^7.0.1",
+    "typescript": "^5.2.0",
+    "@types/react": "^18.2.0",
+    "@types/node": "^20.5.0"
+  },
+  "build": {
+    "appId": "com.accounting-app",
+    "productName": "Accounting App",
+    "files": ["build/**/*", "node_modules/**/*", "public/electron.js"],
+    "directories": {"buildResources": "assets"}
+  }
+}
